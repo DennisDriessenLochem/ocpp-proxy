@@ -243,7 +243,7 @@ class ChargePointV16(ChargePointBase, OCPPChargePoint):
                     connector_id=event["connector_id"],
                     error_code=_err,
                     status=_status,
-                    timestamp=event["timestamp"],
+                    timestamp=event.get("timestamp") or datetime.datetime.now(datetime.UTC).isoformat(),
                 )
             )
         elif event_type == "meter":
