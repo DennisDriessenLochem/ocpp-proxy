@@ -172,7 +172,7 @@ class ChargePointV16(ChargePointBase, OCPPChargePoint):
                 connector_id=event["connector_id"],
                 id_tag=event["id_tag"],
                 meter_start=event["meter_start"],
-                timestamp=event["timestamp"],
+                timestamp=event.get("timestamp") or datetime.datetime.now(datetime.UTC).isoformat(),
             )
         )
         upstream_tx = getattr(response, "transaction_id", None)
@@ -210,7 +210,7 @@ class ChargePointV16(ChargePointBase, OCPPChargePoint):
         await self.call(
             call.StopTransaction(
                 meter_stop=event["meter_stop"],
-                timestamp=event["timestamp"],
+                timestamp=event.get("timestamp") or datetime.datetime.now(datetime.UTC).isoformat(),
                 transaction_id=upstream_tx,
             )
         )
