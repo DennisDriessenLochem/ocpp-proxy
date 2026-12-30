@@ -1,5 +1,5 @@
 {
-  "name": "OCPP Proxy",
+  "name": "OCPP Proxy (test)",
   "content_in_root": false,
   "filename": ".hacs",
   "country": ["US", "CA", "EU", "GB", "AU", "NZ"],
@@ -9,5 +9,5 @@
   "codeowners": ["@matthewgall"],
   "author": "Matthew Gall",
   "iot_class": "Local Polling",
-  "version": "0.4.0"
+  "version": "0.4.1"
 }
